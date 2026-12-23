@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lodoska fashion store</title>
+<meta name="claude:search" content="Fashion store pages for the brand Lodoska. Browse women's and men's clothing, search, filter by category, colour and price, save favourites, open product details, pick a size and fill a bag. There is no checkout. Cherry red and pink look with illustrated garments. Also: clothing shop, e-commerce front end.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0a14);--ink:light-dark(#2a0a1a,#ffeaf0);--mute:light-dark(#75515f,#cfa5b4);--line:light-dark(#ecd5dc,#4a2535);--soft:light-dark(#ffeef2,#2d1220);--red:#c4123f;--redt:light-dark(#b30f38,#ff8fa9);--pink:#ffc4d2;--plum:#3d0c25}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:clamp(28px,4vw,42px);line-height:1.05;font-weight:700;letter-spacing:-.02em}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
+a{color:inherit}svg{display:block}
+:focus-visible{outline:3px solid var(--redt);outline-offset:2px}
+.w{max-width:1272px;margin:auto;padding-inline:16px}
+.btn{background:var(--red);color:#fff;padding:12px 24px;border-radius:99px;font-weight:600}.btn:hover{background:#9d0c31}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.note{background:var(--plum);color:#ffdfe7;text-align:center;padding:8px 16px;font-size:14px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:8px 18px;padding-block:10px;flex-wrap:wrap}
+.logo{font-size:29px;font-weight:700;letter-spacing:-.05em;color:var(--redt);text-decoration:none;display:flex;align-items:center;gap:6px}
+.seg{display:flex;background:var(--soft);border-radius:99px;padding:3px}
+.seg button{padding:0 16px;border-radius:99px;font-weight:600;min-height:44px}.seg [aria-pressed=true]{background:var(--red);color:#fff}
+.find{flex:1 1 220px;position:relative}.find input{width:100%;height:46px;border:1.5px solid var(--line);background:var(--bg);border-radius:99px;padding:0 18px}
+.ic{position:relative;width:44px;display:grid;place-items:center;border-radius:50%}.ic:hover{background:var(--soft)}
+.ic svg,.fav svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.ic b{position:absolute;top:2px;right:0;background:var(--red);color:#fff;border-radius:99px;font-size:13px;line-height:18px;min-width:18px;padding:0 4px}.ic b:empty{display:none}
+.cats{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.cats button{flex:none;padding:0 14px;font-weight:500;border-bottom:3px solid transparent}.cats [aria-pressed=true]{border-color:var(--red);font-weight:700}
+@media(max-width:640px){.find{order:9;flex-basis:100%}.logo{margin-right:auto;font-size:25px}.seg button{padding:0 10px}.top{column-gap:3px}.logo svg{display:none}}
+</style>
+<p class="note">The winter edit: coats, knits and boots for windy days</p>
+<header><div class="w"><div class="top">
+<a class="logo" href="#top"><svg width="30" viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M2 8h17a4 4 0 1 0-4-4M2 15h23a4 4 0 1 1-4 4"/></svg>lodoska</a>
+<div class="seg" role="group" aria-label="Department"><button data-g="k">Women</button><button data-g="e">Men</button></div>
+<div class="find"><input id="q" type="search" placeholder="Jumper, boots, burgundy…" aria-label="Search products"></div>
+<button class="ic" id="favs" aria-label="Saved items"><svg viewBox="0 0 24 24"><path d="M12 20S3 14.500 3 8.500A4.700 4.700 0 0 1 12 6.500a4.700 4.700 0 0 1 9 2C21 14.500 12 20 12 20z"/></svg><b id="fn"></b></button>
+<button class="ic" id="bagb" aria-label="My bag"><svg viewBox="0 0 24 24"><path d="M4 8h16l1 13H3zM8 10V7a4 4 0 0 1 8 0v3"/></svg><b id="bn"></b></button>
+</div><nav class="cats" id="cats" aria-label="Categories"></nav></div></header>
+
+<style>
+.hero{background:var(--red);color:#fff;overflow:hidden;position:relative}
+.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);align-items:center;gap:24px}
+.hero h1{font-size:clamp(36px,5vw,52px);line-height:1.02;letter-spacing:-.03em;font-weight:700}
+.hero p{margin:16px 0 24px;font-size:18px;max-width:34ch;color:#ffe3ea}
+.hero .btn{background:#fff;color:#a50e34}.hero .btn:hover{background:var(--pink)}
+#rail{height:clamp(300px,42vw,500px)}#rail svg{overflow:visible}
+@media(max-width:700px){.hero .w{grid-template-columns:minmax(0,1fr);padding-top:32px;gap:8px}#rail{height:290px}}
+</style>
+<section class="hero" id="top"><div class="w"><div><h1>The wind’s up,<br>so layer up</h1><p>Chunky knits, long coats and boots that don’t mind a puddle. The winter edit is on the rail.</p><button class="btn" id="go">Shop the winter edit</button></div><div id="rail" role="img" aria-label="Illustrated coat, jumpers, dress and shirt hanging on a rail"></div></div></section>
+
+<style>
+.shop{padding-block:44px 64px}.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:22px}
+.head p{color:var(--mute);margin-top:6px}.tools{display:flex;gap:8px;flex-wrap:wrap}
+select{height:46px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 16px}
+.card{position:relative}.pic{display:block;width:100%;padding:0;border-radius:18px;overflow:hidden;aspect-ratio:4/5;position:relative}
+.pic svg,.pic img{width:100%;height:100%;object-fit:cover;transition:transform .35s}.pic:hover svg{transform:scale(1.05)}
+.tag{position:absolute;left:10px;bottom:10px;background:#fff;color:#a50e34;border-radius:99px;padding:3px 11px;font-size:13px;font-weight:700}
+.fav{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;background:#fff;color:#8c0d2e;display:grid;place-items:center;padding:0}.fav[aria-pressed=true] svg{fill:var(--red)}
+.card h3{font-size:16px;font-weight:500;line-height:1.3;margin-top:11px}.card small{font-size:14px;color:var(--mute)}
+.pr{font-weight:700;margin-top:3px}.pr s{font-weight:400;color:var(--mute);margin-left:7px}.pr.i{color:var(--redt)}
+.none{grid-column:1/-1;background:var(--soft);border-radius:18px;padding:48px 20px;text-align:center}.none p{margin-bottom:16px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.tools{width:100%}.tools select{flex:1 1 30%;padding:0 6px}}
+</style>
+<main class="w shop" id="shop"><div class="head"><div><h2 id="ttl"></h2><p id="cnt" aria-live="polite"></p></div><div class="tools">
+<select id="col" aria-label="Colour"></select>
+<select id="max" aria-label="Price"><option value="0">Any price</option><option value="25">Under £25</option><option value="50">Under £50</option><option value="85">Under £85</option></select>
+<select id="ord" aria-label="Sort by"><option value="">Recommended</option><option value="a">Price: low to high</option><option value="d">Price: high to low</option><option value="s">Sale items first</option></select>
+</div></div><div class="grid" id="grid"></div></main>
+
+<style>
+.look{background:var(--pink);color:var(--plum)}.look .w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:center;padding-block:44px}
+#set{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}#set button{padding:0}#set svg{width:100%}
+.look p{margin:14px 0 20px;max-width:44ch}.look ul{list-style:none;margin:0 0 22px;padding:0}.look li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #3d0c2540}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-block:52px}.svc h3{font-size:21px;margin-bottom:6px}.svc p{color:var(--mute)}
+@media(max-width:700px){.look .w,.svc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="look"><div class="w"><div id="set"></div><div><h2>The ferry crossing outfit</h2><p>Cold at breakfast, sunny by noon, windy again by dark. Three pieces cover the whole day.</p><ul id="setl"></ul><button class="btn" id="addset">Add all three in M / EU 39</button></div></div></section>
+<section class="w svc"><div><h3>Find your size</h3><p>Every product page has a fit note: slim, regular or loose. Between sizes? Let the note decide.</p></div><div><h3>Know the fabric</h3><p>Composition and care sit right under each product, so there’s no hunting for a label.</p></div><div><h3>Save it for later</h3><p>Tap the heart and your picks wait for you in this browser. No account needed.</p></div></section>
+
+<style>
+footer{background:var(--plum);color:#ffdfe7;padding-block:44px}footer .w{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}
+footer .logo{color:#fff;font-size:38px}footer p{max-width:46ch;margin-top:10px}footer h3{font-size:16px;margin-bottom:4px}footer button{display:block;padding:0;text-align:left}footer button:hover{text-decoration:underline}
+@media(max-width:600px){footer .w{grid-template-columns:1fr 1fr}footer .w>:first-child{grid-column:1/-1}}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);max-width:none;max-height:none}dialog::backdrop{background:#2a0a1a99}
+#pd{width:min(920px,calc(100% - 24px));max-height:calc(100% - 24px);border-radius:24px;overflow:auto}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pd>:first-child svg{width:100%;height:100%;min-height:300px}
+.inf{padding:28px}.inf h2{font-size:30px;padding-right:44px}.inf .pr{font-size:21px;margin:10px 0}
+.x{position:absolute;top:12px;right:12px;width:44px;border-radius:50%;background:var(--soft);font-size:22px;z-index:2}
+.sz{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}.sz button{min-width:50px;border:1.5px solid var(--line);border-radius:12px}.sz [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.err{color:var(--redt);min-height:24px;font-weight:600}.inf dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:20px 0 0;border-top:1px solid var(--line);padding-top:16px}.inf dt{color:var(--mute)}dd{margin:0}
+@media(max-width:640px){.pd{grid-template-columns:minmax(0,1fr)}.pd>:first-child{height:300px}.inf{padding:20px}}
+#bag{margin:0 0 0 auto;height:100%;width:min(430px,100%)}#bag[open]{display:flex;flex-direction:column}#bag h2{padding:22px 20px;font-size:28px}
+#bl{flex:1;overflow:auto;padding:0 20px}.it{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}.it>svg{width:84px;border-radius:12px}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:44px;border-radius:50%;background:var(--soft)}.qty .rm{width:auto;background:none;text-decoration:underline;margin-left:auto}
+.sum{padding:18px 20px;background:var(--soft)}.sum div{display:flex;justify-content:space-between;font-size:20px;font-weight:700}.sum p{font-size:14px;color:var(--mute);margin-top:6px}
+</style>
+<footer><div class="w"><div><a class="logo" href="#top">lodoska</a><p>Coats, knits, denim and boots for women and men, picked for days when the wind can’t make up its mind.</p></div><div><h3>Departments</h3><button data-g="k">Women</button><button data-g="e">Men</button></div><div><h3>Shortcuts</h3><button data-c="Coats and jackets">Coats and jackets</button><button data-c="Shoes">Shoes</button><button data-c="Sale">Sale</button></div></div></footer>
+<dialog id="pd" aria-label="Product details"></dialog>
+<dialog id="bag" aria-label="My bag"><button class="x" data-x aria-label="Close">×</button><h2>My bag</h2><div id="bl"></div><div class="sum"><div><span>Total</span><span id="tot"></span></div></div></dialog>
+
+<script>{
+const $=i=>document.getElementById(i);let uid=0;
+/* Garment drawings: d = silhouette, x = detail lines */
+const L='fill="none" stroke="#1a0610" stroke-opacity=".34" stroke-width="2.500" stroke-linecap="round"';
+const G={
+tee:{d:'M106 74Q150 102 194 74Q226 80 242 98L270 158L230 178L219 154L222 314Q150 324 78 314L81 154L70 178L30 158L58 98Q74 80 106 74Z',x:`<path ${L} d="M106 74Q150 116 194 74M81 154L84 124M219 154L216 124M78 304Q150 314 222 304"/>`},
+knit:{d:'M110 66Q150 82 190 66Q230 74 244 108L278 284Q262 298 242 296L220 176L223 306Q150 318 77 306L80 176L58 296Q38 298 22 284L56 108Q70 74 110 66Z',x:`<path ${L} d="M110 66Q150 106 190 66M103 71Q150 122 197 71M80 176L84 132M220 176L216 132M77 288Q150 300 223 288M26 268L62 280M274 268L238 280"/><path ${L} stroke-dasharray="1 7" d="M120 124V286M150 124V290M180 124V286"/>`},
+shirt:{d:'M112 62L188 62Q230 74 243 104L272 286L240 294L219 172L224 300Q200 330 150 316Q100 330 76 300L81 172L60 294L28 286L57 104Q70 74 112 62Z',x:`<path fill="#fff" fill-opacity=".3" stroke="#1a0610" stroke-opacity=".34" stroke-width="2.500" d="M112 62L150 84L126 112L104 70ZM188 62L150 84L174 112L196 70Z"/><path ${L} d="M150 84V316M142 90V316M81 172L85 132M219 172L215 132M172 142h30v32l-15 8l-15-8zM31 268L64 276M269 268L236 276"/><path fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray=".1 34" d="M146 122V310"/>`},
+coat:{d:'M112 48L188 48Q234 60 246 96L276 280L240 290L222 172L240 350Q150 360 60 350L78 172L60 290L24 280L54 96Q66 60 112 48Z',x:`<path fill="#1a0610" fill-opacity=".13" stroke="#1a0610" stroke-opacity=".34" stroke-width="2.500" d="M112 48L150 150L104 122L112 104L92 98ZM188 48L150 150L196 122L188 104L208 98Z"/><path ${L} d="M150 150V354M78 172L82 128M222 172L218 128M88 236l38 6M212 236l-38 6"/><g fill="#1a0610" fill-opacity=".6"><circle cx="136" cy="178" r="5"/><circle cx="164" cy="178" r="5"/><circle cx="136" cy="222" r="5"/><circle cx="164" cy="222" r="5"/></g>`},
+puff:{d:'M110 60Q150 46 190 60Q240 66 254 106Q276 180 280 268Q262 286 240 276L226 190L230 300Q150 318 70 300L74 190L60 276Q38 286 20 268Q24 180 46 106Q60 66 110 60Z',x:`<path ${L} d="M150 60V308M110 60Q150 92 190 60M72 130Q150 150 228 130M74 172Q150 192 226 172M73 214Q150 234 227 214M71 258Q150 278 229 258M38 136Q56 148 76 140M31 180Q50 192 70 184M25 226Q44 238 64 230M262 136Q244 148 224 140M269 180Q250 192 230 184M275 226Q256 238 236 230"/>`},
+dress:{d:'M108 58L122 56Q150 118 178 56L192 58Q198 96 206 124Q190 156 194 174Q240 256 254 338Q150 364 46 338Q60 256 106 174Q110 156 94 124Q102 96 108 58Z',x:`<path ${L} d="M106 174Q150 186 194 174M124 184Q106 260 98 344M150 184V350M176 184Q194 260 202 344"/>`},
+skirt:{d:'M98 78L202 78Q232 210 250 314Q150 340 50 314Q68 210 98 78Z',x:`<path ${L} d="M95 98Q150 106 205 98M118 104Q98 220 92 322M150 106V328M182 104Q202 220 208 322"/>`},
+pant:{d:'M100 44L200 44Q216 180 226 346L166 350L150 146L134 350L74 346Q84 180 100 44Z',x:`<path ${L} d="M98 62H202M150 62V146M150 110Q168 108 166 64M104 66Q118 92 98 98M196 66Q184 92 202 98M108 120L100 336M192 120L200 336"/><circle cx="150" cy="54" r="4" fill="#fff" fill-opacity=".8"/>`},
+shoe:{d:'M42 172Q58 190 88 176L112 152Q160 214 226 222Q268 230 266 260L36 262Q30 210 42 172Z',x:`<path fill="#fff" stroke="#1a0610" stroke-opacity=".3" stroke-width="2.500" d="M32 256Q150 268 270 254Q274 284 254 284H46Q30 282 32 256Z"/><path ${L} d="M196 216Q190 240 200 258M46 216Q74 214 84 258M100 168Q120 230 180 258"/><path stroke="#fff" stroke-width="6" stroke-linecap="round" d="M122 182l22-14M138 198l22-14M156 210l20-14"/>`},
+boot:{d:'M84 74Q126 84 168 74L172 190Q196 218 236 224Q264 232 262 268L82 270Q76 170 84 74Z',x:`<path fill="#2a0a1a" d="M78 266L266 264V290H150L146 284H132V296H78Z"/><path fill="#1a0610" fill-opacity=".28" d="M108 92L144 92L140 186Q124 194 112 184Z"/><path ${L} d="M82 92Q126 102 169 92M172 190Q150 200 146 266"/>`},
+bag:{d:'M66 160Q150 148 234 160L250 306Q150 322 50 306Z',x:`<path fill="none" stroke="#1a0610" stroke-opacity=".75" stroke-width="9" d="M100 170Q98 74 150 74Q202 74 200 170"/><path fill="#1a0610" fill-opacity=".14" d="M65 160Q150 148 235 160L240 214Q150 254 60 214Z"/><rect x="138" y="218" width="24" height="28" rx="6" fill="#f3cf7a"/>`},
+hat:{d:'M70 236Q62 104 150 100Q238 104 230 236Z',x:`<circle cx="150" cy="92" r="27" fill="#fff" fill-opacity=".88"/><path ${L} d="M100 216Q100 140 134 112M150 216V122M200 216Q200 140 166 112"/><rect x="58" y="212" width="184" height="58" rx="18" fill="#8f1a34"/><path ${L} d="M84 218v46M108 218v46M132 218v46M156 218v46M180 218v46M204 218v46"/>`},
+scarf:{d:'M92 90Q150 60 208 90Q222 120 200 142L216 318H160L152 164L128 300H76L104 146Q80 120 92 90Z',x:`<path ${L} d="M104 146Q150 170 200 142M112 100Q150 126 190 100M162 288H213M80 272H132"/><path stroke="#1a0610" stroke-opacity=".5" stroke-width="3" d="M164 318v20M178 318v20M192 318v20M206 318v20M82 300v20M96 300v20M110 300v20M122 300v20"/>`}};
+const PAT={
+str:'<path d="M0 6H40M0 26H40" stroke="#fff" stroke-width="8" stroke-opacity=".85"/>',
+chk:'<path d="M10 0V40M0 10H40" stroke="#fff" stroke-width="9" stroke-opacity=".38"/><path d="M30 0V40M0 30H40" stroke="#1a0610" stroke-width="5" stroke-opacity=".28"/>',
+dot:'<circle cx="10" cy="10" r="4.500" fill="#fff"/><circle cx="30" cy="30" r="4.500" fill="#fff"/>'};
+const shape=(t,hex,pat)=>{const g=G[t],i='z'+uid++;return `<defs><clipPath id="${i}"><path d="${g.d}"/></clipPath>${pat?`<pattern id="p${i}" width="40" height="40" patternUnits="userSpaceOnUse">${PAT[pat]}</pattern>`:''}</defs><path d="${g.d}" transform="translate(9 11)" fill="#1a0610" fill-opacity=".17"/><path d="${g.d}" fill="${hex}"/><g clip-path="url(#${i})">${pat?`<rect width="300" height="380" fill="url(#p${i})"/>`:''}<path d="M196 0Q168 190 208 380H300V0Z" fill="#1a0610" fill-opacity=".14"/><path d="M0 0H86Q62 180 92 380H0Z" fill="#fff" fill-opacity=".13"/></g>${g.x}`};
+const art=(p,plain)=>p.foto?`<img src="${p.foto}" alt="">`:`<svg viewBox="0 0 300 380" preserveAspectRatio="xMidYMid ${plain?'meet':'slice'}" aria-hidden="true">${plain?'':`<rect width="300" height="380" fill="${p.bg}"/>`}${shape(p.t,p.hex,p.pat)}</svg>`;
+
+/* Products. To use a photo, set foto:'data:image/...' on the record. */
+const P=[
+['Double-breasted wool coat','k','Coats and jackets','coat','Red','#d2314f','#ffd9e0',107,0,'','70% wool, 30% polyester','Loose'],
+['Ribbed fisherman jumper','k','Knitwear','knit','Cream','#f1e3cd','#c9708a',37,0,'','60% cotton, 40% acrylic','Regular'],
+['Polka dot cami midi dress','k','Dresses and skirts','dress','Burgundy','#7d1536','#ffc4d2',47,32,'dot','100% viscose','Regular'],
+['Cropped puffer jacket','k','Coats and jackets','puff','Pink','#f58fae','#fbe9c9',80,62,'','Shell: 100% polyester','Loose'],
+['High-waisted wide leg jeans','k','Trousers and jeans','pant','Blue','#5f8fc4','#e3ecf7',35,0,'','99% cotton, 1% elastane','Loose'],
+['Oversized striped shirt','k','Tops and shirts','shirt','Blue','#5b86d6','#ffe3a8',25,0,'str','100% cotton poplin','Loose'],
+['Checked A-line skirt','k','Dresses and skirts','skirt','Red','#b72b45','#f4dcc6',27,0,'chk','65% polyester, 35% viscose','Slim'],
+['Faux leather heeled boots','k','Shoes','boot','Brown','#8a4a2f','#f9d3bd',60,0,'','Faux leather, rubber sole','Regular'],
+['Flap handbag','k','Accessories','bag','Yellow','#eab23c','#d64a69',30,22,'','Faux leather','One size'],
+['Satin midi skirt','k','Dresses and skirts','skirt','Beige','#d9b48f','#6c1d3a',30,0,'','100% polyester satin','Regular'],
+['Striped long sleeve knit','k','Knitwear','knit','Navy','#27365f','#ffc4d2',32,0,'str','100% cotton','Regular'],
+['Pom-pom beanie','k','Accessories','hat','Red','#cf2f4e','#cfe3f3',10,0,'','50% wool, 50% acrylic','One size'],
+['Longline double-breasted coat','e','Coats and jackets','coat','Beige','#c79f74','#7d1536',120,0,'','60% wool, 40% polyester','Regular'],
+['Quilted puffer jacket','e','Coats and jackets','puff','Navy','#2f4272','#ffd9a0',87,70,'','Shell: 100% polyamide','Regular'],
+['Checked flannel shirt','e','Tops and shirts','shirt','Red','#bb2f42','#dfe7ee',27,0,'chk','100% cotton flannel','Loose'],
+['Chunky fisherman jumper','e','Knitwear','knit','Brown','#8f5a3a','#ffe2c4',42,0,'','80% cotton, 20% wool','Regular'],
+['Breton stripe t-shirt','e','Tops and shirts','tee','Navy','#2c3d70','#ffc4d2',15,0,'str','100% cotton','Regular'],
+['Straight leg chinos','e','Trousers and jeans','pant','Beige','#cfb08a','#c4395a',32,22,'','98% cotton, 2% elastane','Regular'],
+['White sole trainers','e','Shoes','shoe','Burgundy','#8a1b3b','#fbd9c0',55,0,'','Textile upper, rubber sole','Regular'],
+['Heavyweight basic t-shirt','e','Tops and shirts','tee','Cream','#f5ead8','#5e86b8',12,0,'','100% cotton, 240 gsm','Loose'],
+['Chelsea boots','e','Shoes','boot','Black','#3a2a32','#f2b8c6',67,0,'','Faux suede, rubber sole','Regular'],
+['Fringed check scarf','e','Accessories','scarf','Yellow','#dda032','#6c1d3a',15,0,'chk','100% acrylic','One size'],
+['Dark wash straight jeans','e','Trousers and jeans','pant','Navy','#34507f','#ffe0cf',37,0,'','100% cotton denim','Regular'],
+['Oxford shirt','e','Tops and shirts','shirt','Pink','#f0b3c3','#3b5688',27,20,'','100% cotton oxford','Slim']
+].map((a,id)=>{const[n,g,c,t,r,hex,bg,p,s,pat,m,k]=a;return{id,n,g,c,t,r,hex,bg,old:s?p:0,p:s||p,pat,m,k}});
+const CATS=['All','Coats and jackets','Knitwear','Tops and shirts','Dresses and skirts','Trousers and jeans','Shoes','Accessories','Sale'];
+const tl=n=>'£'+n.toLocaleString('en-GB'),low=s=>s.toLowerCase();
+const sizes=p=>p.k==='One size'?['One size']:p.c==='Shoes'?(p.g==='k'?[36,37,38,39,40]:[40,41,42,43,44]).map(String):['XS','S','M','L','XL'];
+let S={g:'k',c:'All',q:'',col:'',max:'0',ord:'',fav:[],only:false,bag:[]},cur=null,size='';
+const price=p=>`<p class="pr ${p.old?'i':''}">${tl(p.p)}${p.old?`<s>${tl(p.old)}</s>`:''}</p>`;
+const heart='<svg viewBox="0 0 24 24"><path d="M12 20S3 14.500 3 8.500A4.700 4.700 0 0 1 12 6.500a4.700 4.700 0 0 1 9 2C21 14.500 12 20 12 20z"/></svg>';
+const favb=p=>`<button class="fav" data-f="${p.id}" aria-pressed="${S.fav.includes(p.id)}" aria-label="Save ${p.n}">${heart}</button>`;
+function save(){try{localStorage.setItem('lodoska',JSON.stringify({fav:S.fav,bag:S.bag}))}catch(e){}}
+function draw(){
+ document.querySelectorAll('.seg [data-g]').forEach(b=>b.setAttribute('aria-pressed',!S.only&&b.dataset.g===S.g));
+ $('cats').innerHTML=CATS.filter(c=>S.g==='k'||c!=='Dresses and skirts').map(c=>`<button data-c="${c}" aria-pressed="${!S.only&&c===S.c}">${c}</button>`).join('');
+ let r=P.filter(p=>S.only?S.fav.includes(p.id):p.g===S.g&&(S.c==='All'||(S.c==='Sale'?p.old:p.c===S.c)));
+ const w=low(S.q).trim().split(/\s+/).filter(Boolean);
+ r=r.filter(p=>w.every(x=>low([p.n,p.c,p.r,p.m].join(' ')).includes(x))&&(!S.col||p.r===S.col)&&(S.max==='0'||p.p<+S.max));
+ if(S.ord==='a')r.sort((a,b)=>a.p-b.p);if(S.ord==='d')r.sort((a,b)=>b.p-a.p);if(S.ord==='s')r.sort((a,b)=>!!b.old-!!a.old);
+ $('ttl').textContent=S.only?'Saved items':(S.g==='k'?'Women’s':'Men’s')+(S.c==='All'?' winter edit':' '+low(S.c));
+ $('cnt').textContent=r.length+(r.length===1?' item':' items');
+ $('grid').innerHTML=r.map(p=>`<article class="card"><button class="pic" data-p="${p.id}" aria-label="View ${p.n}">${art(p)}${p.old?`<span class="tag">${Math.round((1-p.p/p.old)*100)}% off</span>`:''}</button>${favb(p)}<h3>${p.n}</h3><small>${p.r}</small>${price(p)}</article>`).join('')||`<div class="none"><p>${S.only&&!S.fav.length?'Nothing saved yet. Tap the heart on anything you like.':'No items match these filters.'}</p><button class="btn" id="clr">Show all items</button></div>`;
+ $('fn').textContent=S.fav.length||'';$('bn').textContent=S.bag.reduce((a,b)=>a+b.q,0)||'';
+}
+function bag(){
+ $('bl').innerHTML=S.bag.map((b,i)=>{const p=P[b.id];return `<div class="it">${art(p)}<div><strong>${p.n}</strong><br><small>${p.r}, ${b.s}</small>${price(p)}<div class="qty"><button data-q="${i}" data-d="-1" aria-label="Remove one">−</button><span>${b.q}</span><button data-q="${i}" data-d="1" aria-label="Add one">+</button><button class="rm" data-q="${i}" data-d="-99">Remove</button></div></div></div>`}).join('')||'<p>Your bag is empty. Open a product and pick a size to start.</p>';
+ $('tot').textContent=tl(S.bag.reduce((a,b)=>a+P[b.id].p*b.q,0));
+}
+function add(id,s){const f=S.bag.find(b=>b.id===id&&b.s===s);f?f.q++:S.bag.push({id,s,q:1})}
+function openBag(){save();draw();bag();if($('pd').open)$('pd').close();if(!$('bag').open)$('bag').showModal()}
+function detail(p){cur=p;const z=sizes(p);size=z.length===1?z[0]:'';
+ $('pd').innerHTML=`<button class="x" data-x aria-label="Close">×</button><div class="pd"><div>${art(p)}</div><div class="inf"><h2>${p.n}</h2>${price(p)}<strong>${p.c==='Shoes'?'EU size':'Size'}</strong><div class="sz">${z.map(s=>`<button data-s="${s}" aria-pressed="${s===size}">${s}</button>`).join('')}</div><p class="err" id="er" role="alert"></p><button class="btn" id="ad">Add to bag</button><dl><dt>Colour</dt><dd>${p.r}</dd><dt>Fit</dt><dd>${p.k}</dd><dt>Composition</dt><dd>${p.m}</dd><dt>Care</dt><dd>${['Shoes','Accessories'].includes(p.c)?'Wipe clean or hand wash':p.c==='Coats and jackets'?'Dry clean':'Wash inside out at 30°C'}</dd></dl></div></div>`;
+ if(!$('pd').open)$('pd').showModal()}
+const shop=()=>$('shop').scrollIntoView();
+function reset(o){Object.assign(S,{q:'',col:'',max:'0',ord:'',only:false},o);['q','col','max','ord'].forEach(k=>$(k).value=S[k]);draw()}
+const SET=[0,4,7];
+document.addEventListener('click',e=>{
+ const t=e.target;if(t.nodeName==='DIALOG'){t.close();return}
+ const b=t.closest('button');if(!b)return;const d=b.dataset;
+ if('x'in d)b.closest('dialog').close();
+ else if(d.g){reset({g:d.g,c:'All'});if(b.closest('footer'))shop()}
+ else if(d.c){reset({c:d.c});shop()}
+ else if(d.f){const i=+d.f;S.fav=S.fav.includes(i)?S.fav.filter(x=>x!==i):[...S.fav,i];save();draw();document.querySelector(`[data-f="${i}"]`)?.focus({preventScroll:true})}
+ else if(d.p)detail(P[d.p]);
+ else if(d.s){size=d.s;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('er').textContent=''}
+ else if(d.q){const it=S.bag[d.q];it.q+=+d.d;if(it.q<1)S.bag.splice(d.q,1);save();draw();bag()}
+ else if(b.id==='ad'){if(!size)$('er').textContent='Choose a size first.';else{add(cur.id,size);openBag()}}
+ else if(b.id==='addset'){SET.forEach(i=>add(i,P[i].c==='Shoes'?'39':'M'));openBag()}
+ else if(b.id==='bagb')openBag();
+ else if(b.id==='favs'){reset({only:true});shop()}
+ else if(b.id==='clr')reset({c:'All'});
+ else if(b.id==='go')shop();
+});
+$('q').addEventListener('input',e=>{S.q=e.target.value;draw()});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')shop()});
+['col','max','ord'].forEach(k=>$(k).addEventListener('change',e=>{S[k]=e.target.value;draw()}));
+$('col').innerHTML='<option value="">All colours</option>'+[...new Set(P.map(p=>p.r))].sort((a,b)=>a.localeCompare(b,'en')).map(c=>`<option>${c}</option>`).join('');
+const R=[['knit','#ffc4d2',''],['coat','#5b1430',''],['shirt','#6d97dc','str'],['dress','#f0b83f','dot'],['puff','#fbeedd','']];
+$('rail').innerHTML=`<svg width="100%" height="100%" viewBox="0 0 860 500" preserveAspectRatio="xMidYMid slice"><circle cx="440" cy="270" r="290" fill="#e0355f"/><path d="M-1500 478H2400V700H-1500Z" fill="#a50e34"/><path d="M-1500 62H2400" stroke="#3d0c25" stroke-width="12"/><path d="M-1500 58H2400" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>${R.map((r,i)=>`<g transform="translate(${-30+i*150} 72) rotate(${[2,-1,2,-2,1][i]} 150 0)"><path d="M150 24V4q0-20 14-20t12 14M88 72L150 24L212 72" fill="none" stroke="#f7d9a8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>${shape(...r)}</g>`).join('')}</svg>`;
+$('set').innerHTML=SET.map(i=>`<button data-p="${i}" aria-label="View ${P[i].n}">${art(P[i],1)}</button>`).join('');
+$('setl').innerHTML=SET.map(i=>`<li><span>${P[i].n}</span><strong>${tl(P[i].p)}</strong></li>`).join('');
+try{Object.assign(S,JSON.parse(localStorage.getItem('lodoska')||'{}'))}catch(e){}
+const start=d=>{if(d&&d.g)Object.assign(S,d);if(!CATS.includes(S.c))S.c='All';S.bag.forEach(b=>{if(b.s==='Tek'+' beden')b.s='One size'});['q','col','max','ord'].forEach(k=>$(k).value=S[k]);draw()};
+draw();const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(start):start(h?.data);
+}</script></body></html>
